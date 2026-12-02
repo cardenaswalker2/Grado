@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="Una dedicatoria especial de graduación de Luis Cárdenas. Un capítulo termina, todo lo que eres apenas comienza.">
+  <meta property="og:title" content="Una Nueva Etapa — Dedicatoria de Graduación">
+  <meta property="og:description" content="Hay momentos que merecen ser recordados para siempre. Abre este mensaje especial de graduación.">
+  <meta property="og:type" content="website">
+
+  <title>Una Nueva Etapa — Dedicatoria de Graduación</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Tipografía editorial y limpia con fallback de sistema Apple -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#letter-experience">Saltar al mensaje</a>
+
+  <!-- Progreso de lectura -->
+  <div class="reading-progress" id="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <!-- Canvas para confeti elegante al final -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Fondo ambiental sutil -->
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--one"></div>
+    <div class="ambient-orb ambient-orb--two"></div>
+    <div class="particles-container" id="particles-container"></div>
+  </div>
+
+  <!-- =========================================================
+       PRIMERA EXPERIENCIA: BIENVENIDA
+       ========================================================= -->
+  <header class="welcome" id="welcome-screen" aria-label="Bienvenida">
+    <!-- Silueta abstracta de puerta hacia una nueva etapa -->
+    <div class="doorway-3d" aria-hidden="true" data-parallax="0.12">
+      <div class="doorway-3d__frame">
+        <div class="doorway-3d__light"></div>
+      </div>
+    </div>
+
+    <div class="welcome__inner">
+      <!-- Composición 3D del birrete y destello -->
+      <div class="cap-stage" aria-hidden="true" data-tilt>
+        <div class="cap-3d">
+          <div class="cap-3d__sparkle cap-3d__sparkle--1">✦</div>
+          <div class="cap-3d__sparkle cap-3d__sparkle--2">✧</div>
+          <svg class="cap-3d__svg" viewBox="0 0 180 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="capTop" x1="25" y1="30" x2="155" y2="95" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#2C2C2E"/>
+                <stop offset="50%" stop-color="#1D1D1F"/>
+                <stop offset="100%" stop-color="#3A3A3C"/>
+              </linearGradient>
+              <linearGradient id="capBase" x1="50" y1="70" x2="130" y2="115" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1D1D1F"/>
+                <stop offset="100%" stop-color="#2E2E32"/>
+              </linearGradient>
+              <linearGradient id="champagne" x1="90" y1="55" x2="145" y2="115" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E5D5B5"/>
+                <stop offset="50%" stop-color="#C5AB7D"/>
+                <stop offset="100%" stop-color="#DFCCA8"/>
+              </linearGradient>
+              <filter id="capShadow" x="0" y="0" width="180" height="140" filterUnits="userSpaceOnUse">
+                <feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#1D1D1F" flood-opacity="0.12"/>
+              </filter>
+            </defs>
+            <g filter="url(#capShadow)">
+              <!-- Copa del birrete -->
+              <path d="M52 72V96C52 104.8 69 112 90 112C111 112 128 104.8 128 96V72L90 88L52 72Z" fill="url(#capBase)"/>
+              <!-- Tablero superior -->
+              <path d="M90 26L22 58L90 90L158 58L90 26Z" fill="url(#capTop)"/>
+              <path d="M90 26L22 58L90 90L158 58L90 26Z" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1"/>
+              <!-- Botón central y borla champagne -->
+              <ellipse cx="90" cy="58" rx="5.5" ry="3.2" fill="url(#champagne)"/>
+              <path d="M90 58C108 61 128 65 138 71V97" stroke="url(#champagne)" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M138 96L134 109H142L138 96Z" fill="url(#champagne)"/>
+              <circle cx="138" cy="96" r="2.6" fill="#E5D5B5"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <p class="welcome__recipient" id="welcome-recipient">
+        Para alguien que hoy está comenzando una nueva etapa
+      </p>
+
+      <h1 class="welcome__title">
+        <span class="welcome__title-line">UN CAPÍTULO TERMINA.</span>
+        <span class="welcome__title-line welcome__title-line--accent">TODO LO QUE ERES APENAS COMIENZA.</span>
+      </h1>
+
+      <p class="welcome__subtitle">
+        Hay momentos que merecen ser recordados para siempre. Hoy es uno de ellos.
+      </p>
+
+      <p class="welcome__dedication" id="welcome-dedication">
+        Para ti, que hoy estás cerrando una de las etapas más importantes de tu vida.
+      </p>
+
+      <div class="welcome__actions">
+        <button type="button" class="btn-primary" id="open-letter-btn">
+          <span>Abrir este mensaje</span>
+          <svg class="btn-primary__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <p class="welcome__meta" id="welcome-meta">
+        Dedicatoria especial · <span data-config="graduationDate">2 de diciembre</span>
+      </p>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       EXPERIENCIA EDITORIAL: LA CARTA
+       ========================================================= -->
+  <main class="letter" id="letter-experience" hidden>
+    <!-- Encabezado de la carta -->
+    <section class="letter-header reveal" aria-label="Encabezado de la carta">
+      <div class="container container--narrow">
+        <span class="eyebrow">Una carta para guardar</span>
+        <h2 class="letter-header__salutation" id="letter-salutation">
+          Para ti, en el día de tu grado
+        </h2>
+        <p class="letter-header__intro">
+          Tómate unos minutos, respira hondo y lee estas palabras despacio. No son solo letras en una pantalla: son un abrazo sincero por todo lo que has vivido y todo lo que estás por construir.
+        </p>
+        <div class="divider-ornament" aria-hidden="true">
+          <span></span><i>✦</i><span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOMENTO 1 -->
+    <section class="moment reveal" id="momento-1" aria-labelledby="momento-1-title">
+      <div class="container">
+        <article class="card-3d" data-tilt>
+          <div class="card-3d__shine" aria-hidden="true"></div>
+          <div class="moment__meta">
+            <span class="moment__badge">Momento 01</span>
+            <span class="moment__label">Así comenzó todo</span>
+          </div>
+          <h2 class="moment__title" id="momento-1-title">¿Recuerdas cuando todo comenzó?</h2>
+          <div class="moment__body">
+            <p>
+              Así como empezó todo, con aquella primera vez en la que cruzaste las puertas del colegio, comenzó una historia que hoy merece ser recordada.
+            </p>
+            <p>
+              Quizás eras apenas una personita que todavía no sabía leer, escribir, sumar o comprender muchas de las cosas que hoy parecen tan sencillas. Llegaste con una mochila, muchos sueños que todavía no sabías nombrar y un mundo entero por descubrir.
+            </p>
+            <p class="moment__emphasis">
+              Y mírate ahora...
+            </p>
+            <p>
+              Después de <span data-config="schoolYears">11 años</span> de experiencias, personas y aprendizajes que te fueron formando en alguien capaz de pensar, razonar y elegir su propio camino, estás aquí: a punto de cerrar una de las etapas más importantes de tu vida.
+            </p>
+            <p>
+              Es increíble pensar en cuánto has cambiado y en todo lo que has conseguido desde aquel primer día.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FRASE DESTACADA 1 -->
+    <aside class="quote-interlude reveal" aria-label="Reflexión">
+      <div class="container container--narrow">
+        <blockquote class="quote-interlude__text" data-quote-index="0">
+          “Un día fuiste esa personita que apenas comenzaba a descubrir el mundo. Hoy eres alguien con todo un mundo por conquistar.”
+        </blockquote>
+      </div>
+    </aside>
+
+    <!-- MOMENTO 2 -->
+    <section class="moment reveal" id="momento-2" aria-labelledby="momento-2-title">
+      <div class="container">
+        <article class="card-3d" data-tilt>
+          <div class="card-3d__shine" aria-hidden="true"></div>
+          <div class="moment__meta">
+            <span class="moment__badge">Momento 02</span>
+            <span class="moment__label">Todo lo que superaste</span>
+          </div>
+          <h2 class="moment__title" id="momento-2-title">No todo fue fácil, pero todo dejó algo en ti.</h2>
+          <div class="moment__body">
+            <p>
+              Durante estos años hubo días luminosos y otros que seguramente quisieras olvidar. Hubo errores, caídas, regaños, frustraciones, tareas que parecían imposibles, momentos en los que sentiste que ibas mal y días en los que quizás dudaste de tus propias capacidades.
+            </p>
+            <p>
+              También existieron batallas internas que probablemente nadie conoció por completo. Situaciones que llevaste en silencio, preocupaciones que no siempre compartiste y instantes en los que tuviste que encontrar fuerzas dentro de ti para continuar.
+            </p>
+            <p class="moment__emphasis">
+              Pero aquí estás. Te pusiste de pie y no te dejaste caer.
+            </p>
+            <p>
+              Y eso tiene un valor enorme. Porque no se trata de haber sido <span data-g-m="perfecto" data-g-f="perfecta">perfecto</span> ni de haber tenido el camino más sencillo; se trata de haber seguido adelante, de aprender de cada tropiezo y de no permitir que un mal momento definiera tu historia.
+            </p>
+            <p>
+              Cada dificultad te permitió descubrir una fuerza que no sabías que tenías. Todo aquello también hizo parte de tu crecimiento.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FRASE DESTACADA 2 -->
+    <aside class="quote-interlude reveal" aria-label="Reflexión">
+      <div class="container container--narrow">
+        <blockquote class="quote-interlude__text" data-quote-index="1">
+          “No tienes que saberlo todo hoy. Solo necesitas atreverte a comenzar.”
+        </blockquote>
+      </div>
+    </aside>
+
+    <!-- MOMENTO 3 -->
+    <section class="moment reveal" id="momento-3" aria-labelledby="momento-3-title">
+      <div class="container">
+        <article class="card-3d" data-tilt>
+          <div class="card-3d__shine" aria-hidden="true"></div>
+          <div class="moment__meta">
+            <span class="moment__badge">Momento 03</span>
+            <span class="moment__label">Los recuerdos que se quedan</span>
+          </div>
+          <h2 class="moment__title" id="momento-3-title">Hay momentos que nunca volverán, pero tampoco se olvidarán.</h2>
+          <div class="moment__body">
+            <p>
+              Y, por supuesto, están todas las cosas bonitas que ocurrieron en el camino. Las risas con tus compañeros, las conversaciones interminables, los recreos, las bromas, las ocurrencias, las amistades que llegaron sin esperarlo y esos pequeños instantes que parecían cotidianos, pero que hoy tienen un valor inmenso.
+            </p>
+            <p>
+              Tal vez algún día extrañes hasta aquello que antes te parecía aburrido. Porque llegará un momento en el que ya no escucharás las mismas voces en los pasillos, no compartirás las mismas clases ni volverás a vivir exactamente esos días.
+            </p>
+            <p class="moment__emphasis">
+              Y está bien sentir nostalgia. Está bien extrañar.
+            </p>
+            <p>
+              Cuando termine la celebración, quizás sientas el peso de estos <span data-config="schoolYears">11 años</span> y un pequeño vacío al saber que nada volverá a ser igual. Está bien mirar atrás y sentir que una parte de ti se queda en ese lugar.
+            </p>
+            <p>
+              Porque esos años no fueron solamente clases y calificaciones: fueron personas, aprendizajes y recuerdos que siempre llevarás contigo. No olvides a quien fuiste cuando llegaste, pero honra a la persona en la que te has convertido.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FRASE DESTACADA 3 -->
+    <aside class="quote-interlude reveal" aria-label="Reflexión">
+      <div class="container container--narrow">
+        <blockquote class="quote-interlude__text" data-quote-index="2">
+          “Tu historia no termina con un diploma. Apenas comienza un nuevo capítulo.”
+        </blockquote>
+      </div>
+    </aside>
+
+    <!-- MOMENTO 4 -->
+    <section class="moment reveal" id="momento-4" aria-labelledby="momento-4-title">
+      <div class="container">
+        <article class="card-3d card-3d--highlight" data-tilt>
+          <div class="card-3d__shine" aria-hidden="true"></div>
+          <div class="moment__meta">
+            <span class="moment__badge">Momento 04</span>
+            <span class="moment__label">Hoy es tu día</span>
+          </div>
+          <h2 class="moment__title" id="momento-4-title">Lo lograste. Y eso merece celebrarse.</h2>
+          <div class="moment__body">
+            <p>
+              Hoy no estás recibiendo solamente un diploma. Estás celebrando cada esfuerzo, cada madrugada, cada tarea terminada, cada examen superado y cada paso silencioso que te trajo hasta este <span data-config="graduationDate">2 de diciembre</span>.
+            </p>
+            <p>
+              Hubo momentos en los que pensaste que faltaba demasiado para llegar aquí. Pero el tiempo pasó, y hoy puedes mirar atrás con serenidad y decir: <span class="text-highlight">lo conseguí</span>.
+            </p>
+            <p>
+              Por eso quiero que disfrutes este día como se merece. Sal por esa puerta con tu toga y tu birrete como si el mundo entero estuviera celebrando contigo. Sonríe, abraza a las personas que quieres, guarda muchas fotografías y vive cada segundo.
+            </p>
+            <p class="moment__emphasis">
+              Hoy es tu día. Siéntete profundamente <span data-g-m="orgulloso" data-g-f="orgullosa">orgulloso</span> de todo lo que has conseguido.
+            </p>
+            <p>
+              Quienes te queremos —tu madre, tu padre, tus hermanos, tus amigos, tus profesores y quienes hemos visto tu camino— estamos inmensamente orgullosos de ti.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FRASE DESTACADA 4 -->
+    <aside class="quote-interlude reveal" aria-label="Reflexión">
+      <div class="container container--narrow">
+        <blockquote class="quote-interlude__text" data-quote-index="3">
+          “Recuerda de dónde vienes, pero nunca dejes de descubrir hasta dónde puedes llegar.”
+        </blockquote>
+      </div>
+    </aside>
+
+    <!-- MOMENTO 5 -->
+    <section class="moment reveal" id="momento-5" aria-labelledby="momento-5-title">
+      <div class="container">
+        <article class="card-3d" data-tilt>
+          <div class="card-3d__shine" aria-hidden="true"></div>
+          <div class="moment__meta">
+            <span class="moment__badge">Momento 05</span>
+            <span class="moment__label">Ahora comienza una nueva historia</span>
+          </div>
+          <h2 class="moment__title" id="momento-5-title">El mundo está esperando conocer quién vas a ser.</h2>
+          <div class="moment__body">
+            <p>
+              Después de hoy, muchas cosas comenzarán a cambiar. A partir de este <span data-config="graduationDate">2 de diciembre</span> empieza el verdadero reto: descubrir quién eres fuera de esas aulas y hasta dónde quieres llegar.
+            </p>
+            <p>
+              Quizás todavía no tengas del todo claro qué camino tomar o cómo será tu futuro. Y quiero que tengas algo muy presente: <span class="text-highlight">no pasa absolutamente nada</span>. No tienes que tener toda tu vida resuelta desde el primer día.
+            </p>
+            <p>
+              No te estreses. Ve paso a pasito. Aprende, equivócate, vuelve a intentarlo, descubre lo que te apasiona y trabaja con paciencia por aquello que realmente quieres construir. No compares tu ritmo con el de nadie más: cada persona tiene sus propios tiempos.
+            </p>
+            <p>
+              Enfócate en ti. Cuida tu mente, tu paz y tus decisiones, porque en la vida adulta eres tú quien camina tus propios pasos, quien se levanta cuando tropieza y quien responde por sus sueños. Enfócate en crecer, en hacer las cosas bien y en no permitir que el miedo te convenza de rendirte.
+            </p>
+            <p class="moment__emphasis">
+              El mundo no necesita que seas <span data-g-m="perfecto" data-g-f="perfecta">perfecto</span>; necesita que seas <span data-g-m="auténtico" data-g-f="auténtica">auténtico</span>, con sueños, principios, corazón y ganas de salir adelante.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FRASE DESTACADA 5 -->
+    <aside class="quote-interlude reveal" aria-label="Reflexión">
+      <div class="container container--narrow">
+        <blockquote class="quote-interlude__text" data-quote-index="4">
+          “Lo que hoy parece un final, mañana será uno de tus recuerdos más bonitos.”
+        </blockquote>
+      </div>
+    </aside>
+
+    <!-- MOMENTO 6 -->
+    <section class="moment reveal" id="momento-6" aria-labelledby="momento-6-title">
+      <div class="container">
+        <article class="card-3d" data-tilt>
+          <div class="card-3d__shine" aria-hidden="true"></div>
+          <div class="moment__meta">
+            <span class="moment__badge">Momento 06</span>
+            <span class="moment__label">Unas palabras desde el corazón</span>
+          </div>
+          <h2 class="moment__title" id="momento-6-title">Quiero que nunca olvides esto.</h2>
+          <div class="moment__body">
+            <p>
+              Quiero que sepas que confío en ti. Quizás no siempre encuentre las palabras exactas para decirlo, pero quiero que tengas presente que eres una persona valiosa y que tienes muchísimo por delante.
+            </p>
+            <p>
+              Cuando sientas que no puedes más, recuerda todas las veces que pensaste que no ibas a conseguir algo y, aun así, terminaste superándolo. Mira todo lo que ya has recorrido.
+            </p>
+            <p>
+              Todavía te quedan muchísimas cosas por descubrir, lugares por conocer, metas por cumplir y personas maravillosas por encontrar en el camino.
+            </p>
+            <p class="moment__religious" id="religious-paragraph">
+              Y si Dios forma parte de tu camino, recuerda mantener tu fe, agradecer por cada oportunidad y confiar en que Él siempre estuvo ahí en cada caída y en cada prueba, y que incluso los momentos difíciles pueden dejarte grandes enseñanzas.
+            </p>
+            <p>
+              No te rindas contigo <span data-g-m="mismo" data-g-f="misma">mismo</span>. Cuida tus sueños, pero también cuida tu corazón. Aunque hoy se cierre una etapa, no estás perdiendo tu historia: estás llevando contigo todo lo que aprendiste para escribir una nueva.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- MENSAJE FINAL Y FIRMA -->
+    <section class="closing reveal" id="closing-message" aria-label="Mensaje final y firma">
+      <div class="container container--narrow">
+        <div class="closing__card">
+          <p class="closing__lead">Quiero cerrar estas palabras diciéndote algo muy sencillo:</p>
+          <h2 class="closing__proud">Estoy orgulloso de ti.</h2>
+          <p>
+            Espero verte crecer, cumplir tus sueños, alcanzar tus metas y brillar en unos años de una manera que hoy quizás ni siquiera imaginas.
+          </p>
+          <p>
+            Ojalá dentro de algún tiempo podamos mirar atrás, recordar esta etapa y sonreír al pensar en todo lo que vivimos. No sé exactamente qué caminos tomará la vida para cada uno de nosotros, pero sí espero que nunca pierdas esa capacidad de soñar, de luchar y de seguir adelante.
+          </p>
+          <p>
+            Gracias por haber formado parte de esta historia. Disfruta tu graduación. Feliz día de tu grado. Que la vida te regale muchas razones para sonreír y que nunca te falten motivos para seguir avanzando.
+          </p>
+
+          <div class="signature">
+            <p class="signature__regards">Con mucho cariño,</p>
+            <p class="signature__name" data-config="senderName">Luis Cárdenas</p>
+            <p class="signature__monogram" data-config="senderInitials">L.C.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÚLTIMO MOMENTO VISUAL (CONFETI) -->
+    <section class="finale reveal" id="final-moment" aria-label="Gran cierre">
+      <div class="container container--narrow">
+        <div class="finale__badge" aria-hidden="true">✦</div>
+        <h2 class="finale__title">
+          ESTO NO ES EL FINAL.<br>
+          <span>ES EL COMIENZO DE TODO LO QUE ESTÁ POR VENIR.</span>
+        </h2>
+        <p class="finale__subtitle">
+          Ve y construye una historia de la que te sientas <span data-g-m="orgulloso" data-g-f="orgullosa">orgulloso</span>.
+        </p>
+        <button type="button" class="btn-secondary" id="replay-btn">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 16V4M10 4L5 9M10 4L15 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Volver a vivir este momento</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="site-footer">
+      <div class="container">
+        <p class="site-footer__credit">
+          Recuerdo digital de graduación · <span data-config="senderName">Luis Cárdenas</span> (<span data-config="senderInitials">L.C.</span>)
+        </p>
+        <button type="button" class="site-footer__share-btn" id="open-share-modal">
+          Personalizar enlace para un amigo
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       REPRODUCTOR DE MÚSICA PERSONALIZADO
+       ========================================================= -->
+  <aside class="music-player" id="music-player" aria-label="Reproductor de música de fondo">
+    <audio id="bg-audio" preload="metadata"></audio>
+
+    <div class="music-player__main">
+      <button
+        type="button"
+        class="music-player__play"
+        id="music-toggle-btn"
+        aria-label="Reproducir música de fondo"
+        aria-pressed="false"
+      >
+        <svg class="icon-play" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M6.5 4.5L15.5 10L6.5 15.5V4.5Z"/>
+        </svg>
+        <svg class="icon-pause" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <rect x="5.5" y="4.5" width="3" height="11" rx="1"/>
+          <rect x="11.5" y="4.5" width="3" height="11" rx="1"/>
+        </svg>
+      </button>
+
+      <div class="music-player__info">
+        <div class="music-player__top-row">
+          <span class="music-player__title" id="music-title">Música de fondo</span>
+          <div class="visualizer" id="music-visualizer" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <p class="music-player__status" id="music-status" role="status" aria-live="polite">
+          Listo para reproducir
+        </p>
+
+        <div class="music-player__progress-wrap">
+          <input
+            type="range"
+            id="music-progress"
+            class="music-player__range"
+            min="0"
+            max="100"
+            value="0"
+            step="0.1"
+            aria-label="Progreso de la música"
+          >
+          <span class="music-player__time" id="music-time">0:00</span>
+        </div>
+      </div>
+
+      <div class="music-player__volume">
+        <button
+          type="button"
+          class="music-player__mute"
+          id="music-mute-btn"
+          aria-label="Silenciar o activar sonido"
+          aria-pressed="false"
+        >
+          <svg class="icon-vol-on" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3.5 8H6.5L10.5 4.5V15.5L6.5 12H3.5V8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M13.5 7.2C14.4 8 14.9 9 14.9 10C14.9 11 14.4 12 13.5 12.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon-vol-off" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3.5 8H6.5L10.5 4.5V15.5L6.5 12H3.5V8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M13.5 7.5L17 12.5M17 7.5L13.5 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <input
+          type="range"
+          id="music-volume"
+          class="music-player__vol-range"
+          min="0"
+          max="1"
+          step="0.05"
+          value="0.25"
+          aria-label="Control de volumen"
+        >
+      </div>
+    </div>
+  </aside>
+
+  <!-- MODAL DISCRETO PARA PERSONALIZAR ENLACE -->
+  <div class="share-modal" id="share-modal" role="dialog" aria-modal="true" aria-labelledby="share-modal-title" hidden>
+    <div class="share-modal__backdrop" data-close-modal></div>
+    <div class="share-modal__card">
+      <button type="button" class="share-modal__close" data-close-modal aria-label="Cerrar ventana">✕</button>
+      <h3 class="share-modal__title" id="share-modal-title">Personalizar dedicatoria</h3>
+      <p class="share-modal__desc">
+        Escribe el nombre de tu amigo o amiga para generar un enlace único con su nombre en la bienvenida y en la carta.
+      </p>
+      <label class="share-modal__label" for="recipient-input">Nombre del destinatario</label>
+      <input
+        type="text"
+        id="recipient-input"
+        class="share-modal__input"
+        placeholder="Ej. Valentina"
+        maxlength="40"
+        autocomplete="off"
+      >
+      <span class="share-modal__label">Enfoque del mensaje</span>
+      <div class="gender-switch" role="radiogroup" aria-label="Enfoque del mensaje">
+        <button type="button" class="gender-switch__btn is-active" data-gender-choice="m" aria-checked="true" role="radio">Hombre</button>
+        <button type="button" class="gender-switch__btn" data-gender-choice="f" aria-checked="false" role="radio">Mujer</button>
+      </div>
+      <div class="share-modal__preview" id="share-link-preview"></div>
+      <div class="share-modal__actions">
+        <button type="button" class="btn-primary btn-primary--sm" id="copy-link-btn">Copiar enlace</button>
+        <button type="button" class="btn-secondary btn-secondary--sm" id="preview-name-btn">Ver ahora</button>
+      </div>
+      <p class="share-modal__feedback" id="share-feedback" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</body>
+</html>

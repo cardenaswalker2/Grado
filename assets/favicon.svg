@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F4F3EF"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="14" y1="18" x2="50" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D7C39E"/>
+      <stop offset="50%" stop-color="#B89B6A"/>
+      <stop offset="100%" stop-color="#DFCDAE"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="#E6E4DD" stroke-width="1.5"/>
+  <!-- Minimalist Graduation Cap -->
+  <path d="M32 18L12 27.5L32 37L52 27.5L32 18Z" fill="#1D1D1F"/>
+  <path d="M20 32.5V41.5C20 44.5 25.4 47 32 47C38.6 47 44 44.5 44 41.5V32.5L32 38.2L20 32.5Z" fill="#2C2C2E"/>
+  <path d="M48 29.5V41" stroke="url(#gold)" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="48" cy="42.5" r="2.2" fill="url(#gold)"/>
+</svg>

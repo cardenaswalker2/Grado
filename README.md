@@ -74,8 +74,8 @@ Agrega `?para=Nombre&g=f` o `?para=Nombre&g=m` al final de tu enlace publicado:
 - **Para un amigo:** `https://cardenaswalker2.github.io/Grado/?para=Mateo&g=m`
 - **Enlace general:** `https://cardenaswalker2.github.io/Grado/`
 
-### Opción B — Desde la propia página
-Al final de la carta encontrarás el botón discreto **"Personalizar enlace para un amigo"**. Al pulsarlo podrás escribir el nombre, elegir **Mujer** u **Hombre**, copiar el enlace listo para enviar por WhatsApp o previsualizarlo al instante.
+### Opción B — Desde la propia página (acceso discreto)
+Al final de la carta, en el pie de página (`Luis Cárdenas (L.C.)`), haz **3 clics seguidos sobre `L.C.`**. Se abrirá una ventana privada donde podrás escribir el nombre, elegir **Mujer** u **Hombre**, copiar el enlace listo para enviar por WhatsApp o previsualizarlo al instante.
 
 ---
 

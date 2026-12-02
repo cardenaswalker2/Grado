@@ -612,7 +612,23 @@ function initShareModal() {
     });
   });
 
-  openBtn.addEventListener("click", openModal);
+  let tapCount = 0;
+  let tapTimer = null;
+
+  openBtn.addEventListener("click", () => {
+    tapCount += 1;
+    window.clearTimeout(tapTimer);
+
+    if (tapCount >= 3) {
+      tapCount = 0;
+      openModal();
+      return;
+    }
+
+    tapTimer = window.setTimeout(() => {
+      tapCount = 0;
+    }, 1200);
+  });
   input.addEventListener("input", updatePreview);
 
   modal.querySelectorAll("[data-close-modal]").forEach((el) => {

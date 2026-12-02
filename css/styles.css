@@ -835,26 +835,21 @@ body {
 }
 
 .site-footer__credit {
-  margin: 0 0 10px;
+  margin: 0;
   font-size: 13.5px;
   color: var(--ink-subtle);
 }
 
-.site-footer__share-btn {
-  background: none;
+.site-footer__lc {
+  display: inline;
+  padding: 0;
+  margin: 0;
   border: none;
-  padding: 6px 12px;
-  font-family: var(--font-sans);
-  font-size: 13px;
-  color: var(--champagne);
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  transition: opacity 0.2s ease;
-}
-
-.site-footer__share-btn:hover {
-  opacity: 0.75;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: default;
+  user-select: none;
 }
 
 /* ==========================================================================
